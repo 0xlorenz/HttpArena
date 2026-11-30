@@ -1,0 +1,52 @@
+use valk.template
+
+struct Fortune {
+    id: int
+    message: &[u8]
+}
+
+struct FortunesPage {
+    fortunes: Array[Fortune]
+}
+
+global views: template.Engine (load_views())
+
+fn load_views() template.Engine {
+    let engine = template.Engine.new()
+    engine.set_many(#embed_dir("src/views"))
+    return engine
+}
+
+fn render_fortunes(ctx: &RouteCtx, list: Array[Fortune]) {
+    list.append(Fortune {
+        id: 0
+        message: "Additional fortune added at request time."
+    })
+    list.sort(fn(a: Fortune, b: Fortune) bool { return a.message.compare(b.message) > 0 })
+    resp_buf.clear()
+    views.render_into("fortunes.html", FortunesPage { fortunes: list }, resp_buf) ! {
+        ctx.res.send("render error", 500, "text/plain; charset=utf-8")
+        return
+    }
+    ctx.res.send(resp_buf.view(0, resp_buf.length), 200, "text/html; charset=utf-8")
+}
+
++ fn fortunes(ctx: &RouteCtx) {
+    let list = Array[Fortune].new(208)
+    let query = db_pool().start(STMT_FORTUNES) !? null
+    if isset(query) {
+        let result = query.run() !? null
+        if isset(result) {
+            defer result.release()
+            while result.next_row() {
+                list.append(Fortune {
+                    id: result.col_int(0)
+                    message: result.col_view(1)
+                })
+            }
+            render_fortunes(ctx, list)
+            return
+        }
+    }
+    render_fortunes(ctx, list)
+}
