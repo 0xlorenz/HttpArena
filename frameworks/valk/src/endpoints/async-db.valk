@@ -5,6 +5,8 @@ struct DbPage {
     count: int
 }
 
+global tags_buf: ByteBuffer (.new(256))
+
 + fn async_db(ctx: &RouteCtx) {
     let req = ctx.req
     let min_price = (req.query_param_view("min") !? "").to_int() !? 10
@@ -24,8 +26,11 @@ struct DbPage {
     defer result.release()
 
     let items = Array[Item].new(limit.to(uint))
+    let tbuf = tags_buf
     while result.next_row() {
-        let tags = json.decode_to[Array[String]](result.col_view(6)) !? Array[String].new()
+        tbuf.clear()
+        result.col_write(6, tbuf)
+        let tags = json.decode_to[Array[String]](tbuf.view(0, tbuf.length)) !? Array[String].new()
         items.append(Item {
             id: result.col_int(0)
             name: result.col_string(1)
