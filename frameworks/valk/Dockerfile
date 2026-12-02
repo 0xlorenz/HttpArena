@@ -1,8 +1,8 @@
 FROM ubuntu:24.04 AS build
 
-ARG VALK_VERSION=0.10.2
-ARG VALK_SHA256_X64=6b5632f8c8089f9ae245b91f11471fb7b8e88b30bfea63ed49eca3fd4d54805b
-ARG VALK_SHA256_ARM64=dc527474764abef041965cfa0f2ed238fd5cda694848f581c9d34488458e9059
+ARG VALK_VERSION=0.10.4
+ARG VALK_SHA256_X64=98f4d959bae58394924f355e09a9947d0b68f5921b762a734c1605c705293354
+ARG VALK_SHA256_ARM64=1278a82ac16d22d2ab80f3d6eb360de25af178f0d76858d9115cbd6de64c66f3
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates curl gcc libc6-dev \
@@ -29,19 +29,19 @@ COPY src ./src
 RUN set -eux; \
     for spec in \
         "valk-grpc 0.1.4" \
-        "valk-postgres 0.10.1" \
+        "valk-postgres 0.10.2" \
         "valk-protobuf 0.2.1" \
         "valk-sql 0.5.0"; do \
         set -- $spec; repo="$1"; ver="$2"; \
-        mkdir -p "vendor/github-zikue-${repo}/${ver}"; \
-        curl -fsSL "https://github.com/zikue/${repo}/archive/refs/tags/${ver}.tar.gz" \
-            | tar -xz --strip-components=1 -C "vendor/github-zikue-${repo}/${ver}"; \
+        mkdir -p "vendor/github-0xlorenz-${repo}/${ver}"; \
+        curl -fsSL "https://github.com/0xlorenz/${repo}/archive/refs/tags/${ver}.tar.gz" \
+            | tar -xz --strip-components=1 -C "vendor/github-0xlorenz-${repo}/${ver}"; \
     done; \
-    mkdir -p vendor/github-zikue-valk-postgres/0.10.1/vendor; \
-    ln -s /app/vendor/github-zikue-valk-sql vendor/github-zikue-valk-postgres/0.10.1/vendor/github-zikue-valk-sql
+    mkdir -p vendor/github-0xlorenz-valk-postgres/0.10.2/vendor; \
+    ln -s /app/vendor/github-0xlorenz-valk-sql vendor/github-0xlorenz-valk-postgres/0.10.2/vendor/github-0xlorenz-valk-sql
 RUN valk build src -o /server --release --static
 
 FROM ubuntu:24.04
 COPY --from=build /server /server
-EXPOSE 8080 8081 8082 8443
+EXPOSE 8080 8081 8082 8443 9000
 CMD ["/server"]

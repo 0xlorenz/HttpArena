@@ -34,6 +34,8 @@ fn handle(req: &http.RequestView, res: http.ResponseWriter) {
 fn main() {
     let cert_path = core.getenv("TLS_CERT") !? "/certs/server.crt"
     let key_path = core.getenv("TLS_KEY") !? "/certs/server.key"
+    let tls_check_cert = core.getenv("TLS_CHECK_CERT") !? "/certs-tls/server.crt"
+    let tls_check_key = core.getenv("TLS_CHECK_KEY") !? "/certs-tls/server.key"
     let static_dir = core.getenv("STATIC_DIR") !? "/data/static"
 
     let server = http.Server.new("0.0.0.0", 8080, handle)
@@ -53,6 +55,12 @@ fn main() {
         h2_tls.tls(cert_path, key_path) ! panic("Failed to configure TLS on port 8443")
         h2_tls.http2 = true
         h2_tls.http3 = true
+    }
+
+    if fs.is_file(tls_check_cert) && fs.is_file(tls_check_key) {
+        let h1_tls_check = server.add_listener("0.0.0.0", 9000)
+        h1_tls_check.tls(tls_check_cert, tls_check_key, cipher_list: "ECDHE+AESGCM:ECDHE+CHACHA20") ! panic("Failed to configure TLS on port 9000")
+        h1_tls_check.tls_reload_interval_ms = 500
     }
 
     server.start() ! panic("Failed to start HTTP server")
