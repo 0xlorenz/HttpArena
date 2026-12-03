@@ -288,9 +288,10 @@
     "dir": "barejs",
     "description": "JIT-specialized web framework for Bun with zero-allocation context pooling, built-in compression middleware, static file handler, and native WebSocket routing.",
     "repo": "https://github.com/xarhang/bareJS",
-    "type": "emerging",
+    "type": "experimental",
     "engine": "bun",
     "mode": "standard",
+    "website": "https://xarhang.github.io/bareJS/",
     "completeness": {
       "routing": true,
       "middleware": true,
