@@ -20,6 +20,7 @@ struct Page {
 }
 
 global dataset: Array[Item] (load_dataset())
+global totals_buf: Array[Total] (.new(64))
 
 fn load_dataset() Array[Item] {
     let path = core.getenv("DATASET_PATH") !? "/data/dataset.json"
@@ -40,7 +41,8 @@ fn load_dataset() Array[Item] {
     let n = count
     if n < 0 : n = 0
     if n > dataset.length.to(int) : n = dataset.length.to(int)
-    let totals = Array[Total].new(n.to(uint))
+    let totals = totals_buf
+    totals.clear()
     each 0 .. n.to(uint) as i {
         let d = dataset[i]
         totals.append(Total {
