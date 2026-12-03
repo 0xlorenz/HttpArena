@@ -980,6 +980,20 @@
       "response": true
     }
   },
+  "Galay": {
+    "dir": "galay",
+    "description": "C++23 coroutine HTTP/1.1 & HTTPS server using Galay's io_uring/epoll backend on Linux, built-in routing, and request/response APIs.",
+    "repo": "https://github.com/gzj-creator/galay",
+    "type": "emerging",
+    "engine": "galay-kernel",
+    "mode": "standard",
+    "completeness": {
+      "routing": true,
+      "middleware": false,
+      "request": true,
+      "response": true
+    }
+  },
   "genhttp-ioxide": {
     "dir": "genhttp-ioxide",
     "description": "GenHTTP, the modular C# web server, running on ioxide: an io_uring, thread-per-core runtime that plugs in as GenHTTP's server engine in place of the default socket engine. GenHTTP provides routing, serialization and its modules; ioxide owns the connections, TLS, HTTP/2 and HTTP/3, with Postgres access on the same ring through ioxide.pg.",
