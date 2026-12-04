@@ -41,19 +41,19 @@ fn decompress_deflate(body: local &[u8], limit: uint) String !compress.CompressE
         let limit: uint = 2 * 1024 * 1024
         if ce.equals_ignore_ascii_case("gzip") || ce.equals_ignore_ascii_case("x-gzip") {
             decoded = compress.decompress(body, compress.Format.gzip, limit) ! {
-                ctx.res.send("bad encoding", E == .too_large ? 413 : 400, "text/plain")
+                ctx.res.send("bad encoding", E == .too_large ? 413 : 400, "text/plain", spec_close_headers)
                 return
             }
             body = decoded.view()
         } else if ce.equals_ignore_ascii_case("deflate") {
             decoded = decompress_deflate(body, limit) ! {
-                ctx.res.send("bad encoding", E == .too_large ? 413 : 400, "text/plain")
+                ctx.res.send("bad encoding", E == .too_large ? 413 : 400, "text/plain", spec_close_headers)
                 return
             }
             body = decoded.view()
         } else if ce.equals_ignore_ascii_case("zstd") {
             decoded = compress.decompress(body, compress.Format.zstd, limit) ! {
-                ctx.res.send("bad encoding", E == .too_large ? 413 : 400, "text/plain")
+                ctx.res.send("bad encoding", E == .too_large ? 413 : 400, "text/plain", spec_close_headers)
                 return
             }
             body = decoded.view()
@@ -69,7 +69,7 @@ fn decompress_deflate(body: local &[u8], limit: uint) String !compress.CompressE
                 .too_large(_, _) => 413
                 default => 400
             }
-            ctx.res.send("bad json", status, "text/plain")
+            ctx.res.send("bad json", status, "text/plain", spec_close_headers)
             return
         }
     } else if media.equals_ignore_ascii_case("application/x-www-form-urlencoded")
