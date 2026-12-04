@@ -3,6 +3,7 @@ use valk.http
 use valk.json
 
 + global spec_options_headers: http.Headers (http.Headers{ "Allow" => "GET, HEAD, POST, OPTIONS" })
+global spec_close_headers: http.Headers (http.Headers{ "Connection" => "close" })
 
 + fn spec_get(ctx: &RouteCtx) {
     ctx.res.send("spec ok", 200, "text/plain")
@@ -73,7 +74,11 @@ fn decompress_deflate(body: local &[u8], limit: uint) String !compress.CompressE
         }
     } else if media.equals_ignore_ascii_case("application/x-www-form-urlencoded")
         || media.equals_ignore_ascii_case("multipart/form-data") {
-        let _ = ctx.req.form()
+        let form = ctx.req.form()
+        if form.length >= 1024 {
+            ctx.res.send("too many form fields", 413, "text/plain", spec_close_headers)
+            return
+        }
     }
     ctx.res.send("ok", 200, "text/plain")
 }
