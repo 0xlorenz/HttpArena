@@ -38,7 +38,7 @@ fn decompress_deflate(body: local &[u8], limit: uint) String !compress.CompressE
     let body: local &[u8] = ctx.req.body
     let decoded = ""
     if ce.length > 0 {
-        let limit: uint = 2 * 1024 * 1024
+        let limit: uint = 128 * 1024
         if ce.equals_ignore_ascii_case("gzip") || ce.equals_ignore_ascii_case("x-gzip") {
             decoded = compress.decompress(body, compress.Format.gzip, limit) ! {
                 ctx.res.send("bad encoding", E == .too_large ? 413 : 400, "text/plain", spec_close_headers)
