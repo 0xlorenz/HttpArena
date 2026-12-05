@@ -328,6 +328,21 @@
       "response": true
     }
   },
+  "bootgly": {
+    "dir": "bootgly",
+    "description": "Bootgly is a dependency-free PHP 8.4+ framework with its own non-blocking HTTP server, router, middlewares and async PostgreSQL driver, all in pure PHP.",
+    "repo": "https://github.com/bootgly/bootgly",
+    "type": "emerging",
+    "engine": "Bootgly HTTP Server CLI",
+    "mode": "standard",
+    "website": "https://bootgly.com",
+    "completeness": {
+      "routing": true,
+      "middleware": true,
+      "request": true,
+      "response": true
+    }
+  },
   "bottle": {
     "dir": "bottle",
     "description": "Fast, simple and lightweight WSGI micro web-framework for Python",
