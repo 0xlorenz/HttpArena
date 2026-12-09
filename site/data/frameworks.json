@@ -2493,7 +2493,7 @@
     "description": "A laravel alternative framework for rust developers",
     "repo": "https://github.com/Stephan-MC/ruvel-ui",
     "type": "experimental",
-    "engine": "ruvel",
+    "engine": "tokio",
     "mode": "standard",
     "completeness": {
       "routing": true,
