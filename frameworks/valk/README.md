@@ -4,9 +4,9 @@
 
 ## Stack
 
-- **Language:** Valk 0.10.8
+- **Language:** Valk 0.10.11
 - **Framework:** standard library (`valk.http`, `valk.json`, `valk.template`, `valk.fs`, `valk.time`) + `valk-grpc`, `valk-postgres`, `valk-protobuf`, `valk-sql`
-- **Build:** official Valk 0.10.8 release tarball on `ubuntu:24.04`, compiled with `valk build src -o /server --release --static`
+- **Build:** official Valk 0.10.11 release tarball on `ubuntu:24.04`, compiled with `valk build src -o /server --release --static`
 
 ## Listeners & Endpoints
 
