@@ -1,6 +1,6 @@
 {
     "src": "src",
-    "use": "0.10.12",
+    "use": "0.10.13",
     "dependencies": {
         "grpc": {
             "src": "github.com/0xlorenz/valk-grpc",
