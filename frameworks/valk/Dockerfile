@@ -1,8 +1,8 @@
 FROM ubuntu:24.04 AS build
 
-ARG VALK_VERSION=0.10.14
-ARG VALK_SHA256_X64=9336dd0633b399e349792b6b230fc2292239f037a5f3d0d946c4af9aef53ddf8
-ARG VALK_SHA256_ARM64=ba4d5e0d258661d88af0345b993f35ada0ed468fc9cd0c2c4abde069b2dd9ff6
+ARG VALK_VERSION=0.11.0
+ARG VALK_SHA256_X64=60d9f2675bfc2f35c8636716eeb14eec2d7290b3a5a16ba9b44bd85de09f3b62
+ARG VALK_SHA256_ARM64=9cda9beec141bfe5e37b3c201904619f288bf928de7667adf343c5b60027c935
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates curl gcc libc6-dev \
@@ -16,7 +16,7 @@ RUN set -eux; \
         *) echo "Unsupported architecture: $arch" >&2; exit 1 ;; \
     esac; \
     mkdir -p /opt/valk; \
-    curl -fsSL -o /tmp/valk.tar.gz "https://files.valk-cdn.dev/releases/valk/${VALK_VERSION}/valk-${VALK_VERSION}-${target}.tar.gz"; \
+    curl -fsSL -o /tmp/valk.tar.gz "https://files.valk-cdn.dev/releases/valk/${VALK_VERSION}/valk-${VALK_VERSION}-${target}-preview.tar.gz"; \
     echo "${sha256}  /tmp/valk.tar.gz" | sha256sum -c -; \
     tar -xzf /tmp/valk.tar.gz -C /opt/valk; \
     rm -f /tmp/valk.tar.gz
