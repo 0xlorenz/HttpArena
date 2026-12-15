@@ -1,13 +1,14 @@
 // This file was generated with `cornucopia`. Do not modify.
 
-#[derive(Clone, Copy, Debug)]
-pub struct ItemsByPriceParams {
-    pub min_price: i32,
-    pub max_price: i32,
-    pub row_limit: i64,
+#[derive(Debug)]
+pub struct UpdateItemParams<T1: crate::StringSql> {
+    pub name: T1,
+    pub price: i32,
+    pub quantity: i32,
+    pub id: i32,
 }
 #[derive(Debug, Clone, PartialEq)]
-pub struct ItemsByPrice {
+pub struct ItemById {
     pub id: i32,
     pub name: String,
     pub category: String,
@@ -18,7 +19,7 @@ pub struct ItemsByPrice {
     pub rating_score: i32,
     pub rating_count: i32,
 }
-pub struct ItemsByPriceBorrowed<'a> {
+pub struct ItemByIdBorrowed<'a> {
     pub id: i32,
     pub name: &'a str,
     pub category: &'a str,
@@ -29,9 +30,9 @@ pub struct ItemsByPriceBorrowed<'a> {
     pub rating_score: i32,
     pub rating_count: i32,
 }
-impl<'a> From<ItemsByPriceBorrowed<'a>> for ItemsByPrice {
+impl<'a> From<ItemByIdBorrowed<'a>> for ItemById {
     fn from(
-        ItemsByPriceBorrowed {
+        ItemByIdBorrowed {
             id,
             name,
             category,
@@ -41,7 +42,7 @@ impl<'a> From<ItemsByPriceBorrowed<'a>> for ItemsByPrice {
             tags,
             rating_score,
             rating_count,
-        }: ItemsByPriceBorrowed<'a>,
+        }: ItemByIdBorrowed<'a>,
     ) -> Self {
         Self {
             id,
@@ -57,41 +58,51 @@ impl<'a> From<ItemsByPriceBorrowed<'a>> for ItemsByPrice {
     }
 }
 #[derive(Debug, Clone, PartialEq)]
-pub struct Fortunes {
+pub struct UserById {
     pub id: i32,
-    pub message: String,
+    pub name: String,
+    pub email: String,
+    pub plan: String,
 }
-pub struct FortunesBorrowed<'a> {
+pub struct UserByIdBorrowed<'a> {
     pub id: i32,
-    pub message: &'a str,
+    pub name: &'a str,
+    pub email: &'a str,
+    pub plan: &'a str,
 }
-impl<'a> From<FortunesBorrowed<'a>> for Fortunes {
-    fn from(FortunesBorrowed { id, message }: FortunesBorrowed<'a>) -> Self {
+impl<'a> From<UserByIdBorrowed<'a>> for UserById {
+    fn from(
+        UserByIdBorrowed {
+            id,
+            name,
+            email,
+            plan,
+        }: UserByIdBorrowed<'a>,
+    ) -> Self {
         Self {
             id,
-            message: message.into(),
+            name: name.into(),
+            email: email.into(),
+            plan: plan.into(),
         }
     }
 }
 use crate::client::async_::GenericClient;
 use futures::{self, StreamExt, TryStreamExt};
-pub struct ItemsByPriceQuery<'c, 'a, 's, C: GenericClient, T, const N: usize> {
+pub struct ItemByIdQuery<'c, 'a, 's, C: GenericClient, T, const N: usize> {
     client: &'c C,
     params: [&'a (dyn postgres_types::ToSql + Sync); N],
     query: &'static str,
     cached: Option<&'s tokio_postgres::Statement>,
-    extractor: fn(&tokio_postgres::Row) -> Result<ItemsByPriceBorrowed, tokio_postgres::Error>,
-    mapper: fn(ItemsByPriceBorrowed) -> T,
+    extractor: fn(&tokio_postgres::Row) -> Result<ItemByIdBorrowed, tokio_postgres::Error>,
+    mapper: fn(ItemByIdBorrowed) -> T,
 }
-impl<'c, 'a, 's, C, T: 'c, const N: usize> ItemsByPriceQuery<'c, 'a, 's, C, T, N>
+impl<'c, 'a, 's, C, T: 'c, const N: usize> ItemByIdQuery<'c, 'a, 's, C, T, N>
 where
     C: GenericClient,
 {
-    pub fn map<R>(
-        self,
-        mapper: fn(ItemsByPriceBorrowed) -> R,
-    ) -> ItemsByPriceQuery<'c, 'a, 's, C, R, N> {
-        ItemsByPriceQuery {
+    pub fn map<R>(self, mapper: fn(ItemByIdBorrowed) -> R) -> ItemByIdQuery<'c, 'a, 's, C, R, N> {
+        ItemByIdQuery {
             client: self.client,
             params: self.params,
             query: self.query,
@@ -142,20 +153,20 @@ where
         Ok(mapped)
     }
 }
-pub struct FortunesQuery<'c, 'a, 's, C: GenericClient, T, const N: usize> {
+pub struct UserByIdQuery<'c, 'a, 's, C: GenericClient, T, const N: usize> {
     client: &'c C,
     params: [&'a (dyn postgres_types::ToSql + Sync); N],
     query: &'static str,
     cached: Option<&'s tokio_postgres::Statement>,
-    extractor: fn(&tokio_postgres::Row) -> Result<FortunesBorrowed, tokio_postgres::Error>,
-    mapper: fn(FortunesBorrowed) -> T,
+    extractor: fn(&tokio_postgres::Row) -> Result<UserByIdBorrowed, tokio_postgres::Error>,
+    mapper: fn(UserByIdBorrowed) -> T,
 }
-impl<'c, 'a, 's, C, T: 'c, const N: usize> FortunesQuery<'c, 'a, 's, C, T, N>
+impl<'c, 'a, 's, C, T: 'c, const N: usize> UserByIdQuery<'c, 'a, 's, C, T, N>
 where
     C: GenericClient,
 {
-    pub fn map<R>(self, mapper: fn(FortunesBorrowed) -> R) -> FortunesQuery<'c, 'a, 's, C, R, N> {
-        FortunesQuery {
+    pub fn map<R>(self, mapper: fn(UserByIdBorrowed) -> R) -> UserByIdQuery<'c, 'a, 's, C, R, N> {
+        UserByIdQuery {
             client: self.client,
             params: self.params,
             query: self.query,
@@ -206,14 +217,14 @@ where
         Ok(mapped)
     }
 }
-pub struct ItemsByPriceStmt(&'static str, Option<tokio_postgres::Statement>);
-pub fn items_by_price() -> ItemsByPriceStmt {
-    ItemsByPriceStmt(
-        "SELECT id, name, category, price, quantity, active, tags, rating_score, rating_count FROM items WHERE price BETWEEN $1 AND $2 LIMIT $3",
+pub struct ItemByIdStmt(&'static str, Option<tokio_postgres::Statement>);
+pub fn item_by_id() -> ItemByIdStmt {
+    ItemByIdStmt(
+        "SELECT id, name, category, price, quantity, active, tags, rating_score, rating_count FROM items WHERE id = $1",
         None,
     )
 }
-impl ItemsByPriceStmt {
+impl ItemByIdStmt {
     pub async fn prepare<'a, C: GenericClient>(
         mut self,
         client: &'a C,
@@ -224,18 +235,16 @@ impl ItemsByPriceStmt {
     pub fn bind<'c, 'a, 's, C: GenericClient>(
         &'s self,
         client: &'c C,
-        min_price: &'a i32,
-        max_price: &'a i32,
-        row_limit: &'a i64,
-    ) -> ItemsByPriceQuery<'c, 'a, 's, C, ItemsByPrice, 3> {
-        ItemsByPriceQuery {
+        id: &'a i32,
+    ) -> ItemByIdQuery<'c, 'a, 's, C, ItemById, 1> {
+        ItemByIdQuery {
             client,
-            params: [min_price, max_price, row_limit],
+            params: [id],
             query: self.0,
             cached: self.1.as_ref(),
             extractor:
-                |row: &tokio_postgres::Row| -> Result<ItemsByPriceBorrowed, tokio_postgres::Error> {
-                    Ok(ItemsByPriceBorrowed {
+                |row: &tokio_postgres::Row| -> Result<ItemByIdBorrowed, tokio_postgres::Error> {
+                    Ok(ItemByIdBorrowed {
                         id: row.try_get(0)?,
                         name: row.try_get(1)?,
                         category: row.try_get(2)?,
@@ -247,38 +256,72 @@ impl ItemsByPriceStmt {
                         rating_count: row.try_get(8)?,
                     })
                 },
-            mapper: |it| ItemsByPrice::from(it),
+            mapper: |it| ItemById::from(it),
         }
     }
 }
-impl<'c, 'a, 's, C: GenericClient>
-    crate::client::async_::Params<
-        'c,
-        'a,
-        's,
-        ItemsByPriceParams,
-        ItemsByPriceQuery<'c, 'a, 's, C, ItemsByPrice, 3>,
-        C,
-    > for ItemsByPriceStmt
-{
-    fn params(
+pub struct UpdateItemStmt(&'static str, Option<tokio_postgres::Statement>);
+pub fn update_item() -> UpdateItemStmt {
+    UpdateItemStmt(
+        "UPDATE items SET name = $1, price = $2, quantity = $3 WHERE id = $4",
+        None,
+    )
+}
+impl UpdateItemStmt {
+    pub async fn prepare<'a, C: GenericClient>(
+        mut self,
+        client: &'a C,
+    ) -> Result<Self, tokio_postgres::Error> {
+        self.1 = Some(client.prepare(self.0).await?);
+        Ok(self)
+    }
+    pub async fn bind<'c, 'a, 's, C: GenericClient, T1: crate::StringSql>(
         &'s self,
         client: &'c C,
-        params: &'a ItemsByPriceParams,
-    ) -> ItemsByPriceQuery<'c, 'a, 's, C, ItemsByPrice, 3> {
-        self.bind(
-            client,
-            &params.min_price,
-            &params.max_price,
-            &params.row_limit,
-        )
+        name: &'a T1,
+        price: &'a i32,
+        quantity: &'a i32,
+        id: &'a i32,
+    ) -> Result<u64, tokio_postgres::Error> {
+        client.execute(self.0, &[name, price, quantity, id]).await
     }
 }
-pub struct FortunesStmt(&'static str, Option<tokio_postgres::Statement>);
-pub fn fortunes() -> FortunesStmt {
-    FortunesStmt("SELECT id, message FROM fortune", None)
+impl<'a, C: GenericClient + Send + Sync, T1: crate::StringSql>
+    crate::client::async_::Params<
+        'a,
+        'a,
+        'a,
+        UpdateItemParams<T1>,
+        std::pin::Pin<
+            Box<dyn futures::Future<Output = Result<u64, tokio_postgres::Error>> + Send + 'a>,
+        >,
+        C,
+    > for UpdateItemStmt
+{
+    fn params(
+        &'a self,
+        client: &'a C,
+        params: &'a UpdateItemParams<T1>,
+    ) -> std::pin::Pin<
+        Box<dyn futures::Future<Output = Result<u64, tokio_postgres::Error>> + Send + 'a>,
+    > {
+        Box::pin(self.bind(
+            client,
+            &params.name,
+            &params.price,
+            &params.quantity,
+            &params.id,
+        ))
+    }
 }
-impl FortunesStmt {
+pub struct UserByIdStmt(&'static str, Option<tokio_postgres::Statement>);
+pub fn user_by_id() -> UserByIdStmt {
+    UserByIdStmt(
+        "SELECT id, name, email, plan FROM users WHERE id = $1",
+        None,
+    )
+}
+impl UserByIdStmt {
     pub async fn prepare<'a, C: GenericClient>(
         mut self,
         client: &'a C,
@@ -289,20 +332,23 @@ impl FortunesStmt {
     pub fn bind<'c, 'a, 's, C: GenericClient>(
         &'s self,
         client: &'c C,
-    ) -> FortunesQuery<'c, 'a, 's, C, Fortunes, 0> {
-        FortunesQuery {
+        id: &'a i32,
+    ) -> UserByIdQuery<'c, 'a, 's, C, UserById, 1> {
+        UserByIdQuery {
             client,
-            params: [],
+            params: [id],
             query: self.0,
             cached: self.1.as_ref(),
             extractor:
-                |row: &tokio_postgres::Row| -> Result<FortunesBorrowed, tokio_postgres::Error> {
-                    Ok(FortunesBorrowed {
+                |row: &tokio_postgres::Row| -> Result<UserByIdBorrowed, tokio_postgres::Error> {
+                    Ok(UserByIdBorrowed {
                         id: row.try_get(0)?,
-                        message: row.try_get(1)?,
+                        name: row.try_get(1)?,
+                        email: row.try_get(2)?,
+                        plan: row.try_get(3)?,
                     })
                 },
-            mapper: |it| Fortunes::from(it),
+            mapper: |it| UserById::from(it),
         }
     }
 }
