@@ -343,6 +343,21 @@
       "response": true
     }
   },
+  "boring": {
+    "dir": "boring",
+    "description": "GenHTTP, the modular C# web server, running on Boring: an epoll engine for Linux whose reactor threads only wait and accept, while every request runs on the .NET thread pool, so a handler that blocks holds only its own thread. Boring plugs in as GenHTTP's server engine in place of the default socket engine; GenHTTP provides routing, serialization and its modules, and Boring owns the connections and TLS, on BoringSSL.",
+    "repo": "https://github.com/genhttp/genhttp",
+    "type": "emerging",
+    "engine": "boring",
+    "mode": "standard",
+    "website": "https://genhttp.org/",
+    "completeness": {
+      "routing": true,
+      "middleware": true,
+      "request": true,
+      "response": true
+    }
+  },
   "bottle": {
     "dir": "bottle",
     "description": "Fast, simple and lightweight WSGI micro web-framework for Python",
