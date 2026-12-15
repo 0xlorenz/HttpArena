@@ -375,7 +375,7 @@
             "type": "integer",
             "format": "int32",
             "description": "Number of items returned. Must equal the `count` route parameter.",
-            "example": 25
+            "example": 5
           }
         }
       },
