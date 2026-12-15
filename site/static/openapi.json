@@ -671,31 +671,10 @@
             "name": "filename",
             "in": "path",
             "required": true,
-            "description": "Asset filename",
+            "description": "A file of `/data/static`, such as `reset.css`. A name that is not there gets `404`.",
             "schema": {
               "type": "string",
-              "enum": [
-                "reset.css",
-                "layout.css",
-                "theme.css",
-                "components.css",
-                "utilities.css",
-                "analytics.js",
-                "helpers.js",
-                "app.js",
-                "vendor.js",
-                "router.js",
-                "header.html",
-                "footer.html",
-                "regular.woff2",
-                "bold.woff2",
-                "logo.svg",
-                "icon-sprite.svg",
-                "hero.webp",
-                "thumb1.webp",
-                "thumb2.webp",
-                "manifest.json"
-              ],
+              "pattern": "^[A-Za-z0-9_-]+(\\.[A-Za-z0-9]+)+$",
               "example": "reset.css"
             }
           },
