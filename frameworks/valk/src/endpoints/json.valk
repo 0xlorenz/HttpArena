@@ -10,17 +10,25 @@ use valk.json
         ctx.res.send("bad k", 400, "text/plain")
         return
     }
-    let root = json.decode(ctx.req.body) ! {
+    resp_buf.clear()
+    let status = transform_json(ctx.req.body, k, resp_buf)
+    if status == 400 {
         ctx.res.send("bad json", 400, "text/plain")
         return
     }
-    reorder_value(root, k)
-    resp_buf.clear()
-    root.encode_into(resp_buf) ! {
+    if status != 200 {
         ctx.res.send("encode error", 500, "text/plain")
         return
     }
-    ctx.res.send(resp_buf.view(0, resp_buf.length), 200, "application/json")
+    ctx.res.send(resp_buf, 200, "application/json")
+}
+
+// Isolated non-suspending helper so the decoded DOM allocates in a region.
+fn transform_json(body: local &[u8], k: uint, out: ByteBuffer) int $noinline {
+    let root = json.decode(body) ! return 400
+    reorder_value(root, k)
+    root.encode_into(out) ! return 500
+    return 200
 }
 
 fn reverse_range(arr: Array[json.Value], from: uint, to: uint) {
@@ -79,7 +87,7 @@ global json_doc: json.Document (json.Document.new())
         ctx.res.send("encode error", 500, "text/plain")
         return
     }
-    ctx.res.send(resp_buf.view(0, resp_buf.length), 200, "application/json")
+    ctx.res.send(resp_buf, 200, "application/json")
 }
 
 fn reorder_view(val: json.View, k: uint) {

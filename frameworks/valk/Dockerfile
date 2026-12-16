@@ -1,8 +1,8 @@
 FROM ubuntu:24.04 AS build
 
-ARG VALK_VERSION=0.10.15
-ARG VALK_SHA256_X64=ebea4e6ebe799a2c695cce9ace60f2125bf13186e5b710e8fdd6a7d2c6cdc580
-ARG VALK_SHA256_ARM64=ee0fe6614faaa6e62e33630b53161d11fcc571b8ce031af1d7b029d5a701f79d
+ARG VALK_VERSION=0.11.0
+ARG VALK_SHA256_X64=dc6eb7bfbe1442cb15967b6820248d3fd6c7a1f997cd02d511d76c4578ccf4da
+ARG VALK_SHA256_ARM64=3f159d7948acaa55895abaf9bd615ae524db1ed11e87498e49c02b4d350b0ac8
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates curl gcc libc6-dev \
